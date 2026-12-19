@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.pt binary
+*.jpg binary
+*.png binary
+
+*.onnx binary
+*.npz binary

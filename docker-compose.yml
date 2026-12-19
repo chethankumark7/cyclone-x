@@ -1,0 +1,32 @@
+# Deployment-ready local/container package for CYCLONE-X.
+# Usage: docker compose up --build
+# App: http://localhost:3000  (Next.js proxies /api/py/* to the backend service)
+#
+# The frontend rewrite target is baked in at build time. If the backend
+# service name or port changes, rebuild the frontend image.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8000"
+    # Optional: keep the downloaded IBTrACS CSV between restarts.
+    # volumes:
+    #   - cyclonex-cache:/app/data/cache
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        BACKEND_URL: http://backend:8000
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+# volumes:
+#   cyclonex-cache:

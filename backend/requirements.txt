@@ -1,0 +1,12 @@
+# CYCLONE-X backend (Python 3.12)
+# On a CPU-only machine, install the PyTorch CPU wheels first (see README):
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+httpx==0.29.0
+numpy==2.5.4
+pillow==13.0.0
+PyYAML==6.0.5
+python-multipart==0.0.34
+torch==2.6.0
+torchvision==0.21.0
